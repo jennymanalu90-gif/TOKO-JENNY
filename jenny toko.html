@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>| Toko Online Terlengkap</title>
+    <style>
+      /* --- CSS VARIABLES & RESET --- */
+      :root {
+        --primary: #2563eb; /* Biru Utama */
+        --primary-dark: #1e40af;
+        --accent: #f97316; /* Oranye Aksen */
+        --bg-light: #f8fafc;
+        --text-dark: #1e293b;
+        --text-gray: #64748b;
+        --white: #ffffff;
+        --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+        --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+        --radius: 12px;
+        --container-width: 1200px;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Roboto,
+          Helvetica,
+          Arial,
+          sans-serif;
+      }
+
+      body {
+        background-color: var(--bg-light);
+        color: var(--text-dark);
+        line-height: 1.6;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+        transition: 0.3s;
+      }
+      ul {
+        list-style: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      button {
+        cursor: pointer;
+        border: none;
+        font-family: inherit;
+      }
+
+      /* --- LAYOUT UTILITIES --- */
+      .container {
+        max-width: var(--container-width);
+        margin: 0 auto;
+        padding: 0 20px;
+      }
+
+      .section-title {
+        text-align: center;
+        font-size: 2rem;
+        margin-bottom: 10px;
+        color: var(--text-dark);
+      }
+
+      .section-subtitle {
+        text-align: center;
+        color: var(--text-gray);
+        margin-bottom: 40px;
+      }
+
+      /* --- HEADER & NAVBAR --- */
+      header {
+        background: var(--white);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: var(--shadow-sm);
+        padding: 15px 0;
+      }
+
+      .nav-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .logo {
+        font-size: 1.5rem;
+        font-weight: 800;
+        color: var(--primary);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 30px;
+      }
+
+      .nav-links a {
+        font-weight: 500;
+        color: var(--text-dark);
+      }
+
+      .nav-links a:hover {
+        color: var(--primary);
+      }
+
+      .nav-icons {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+
+      .cart-btn {
+        position: relative;
+        background: transparent;
+        font-size: 1.2rem;
+        color: var(--text-dark);
+      }
+
+      .cart-badge {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: var(--accent);
+        color: white;
+        font-size: 0.75rem;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+      }
+
+      /* --- HERO SECTION --- */
+      .hero {
+        height: 500px;
+        background:
+          linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+          url("https://picsum.photos/seed/setup/1920/1080");
+        background-size: cover;
+        background-position: center;
+        display: flex;
+        align-items: center;
+        text-align: center;
+        color: white;
+        margin-bottom: 60px;
+      }
+
+      .hero-content {
+        max-width: 700px;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 3rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+        line-height: 1.2;
+      }
+
+      .hero p {
+        font-size: 1.2rem;
+        margin-bottom: 30px;
+        opacity: 0.9;
+      }
+
+      .btn-primary {
+        background: var(--primary);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 1rem;
+        display: inline-block;
+        transition:
+          transform 0.2s,
+          background 0.2s;
+      }
+
+      .btn-primary:hover {
+        background: var(--primary-dark);
+        transform: translateY(-2px);
+      }
+
+      /* --- CATEGORIES --- */
+      .categories {
+        margin-bottom: 80px;
+      }
+
+      .category-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .cat-card {
+        position: relative;
+        height: 200px;
+        border-radius: var(--radius);
+        overflow: hidden;
+        cursor: pointer;
+      }
+
+      .cat-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s;
+      }
+
+      .cat-card:hover img {
+        transform: scale(1.1);
+      }
+
+      .cat-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .cat-overlay h3 {
+        color: white;
+        font-size: 1.5rem;
+        text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+      }
+
+      /* --- PRODUCTS GRID --- */
+      .products {
+        margin-bottom: 80px;
+      }
+
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        gap: 30px;
+      }
+
+      .product-card {
+        background: var(--white);
+        border-radius: var(--radius);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: 0.3s;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .product-card:hover {
+        box-shadow: var(--shadow-lg);
+        transform: translateY(-5px);
+      }
+
+      .product-img {
+        height: 250px;
+        overflow: hidden;
+        position: relative;
+      }
+
+      .product-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: 0.5s;
+      }
+
+      .product-card:hover .product-img img {
+        transform: scale(1.05);
+      }
+
+      .discount-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: #ef4444;
+        color: white;
+        padding: 4px 10px;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-weight: bold;
+      }
+
+      .product-info {
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+      }
+
+      .product-cat {
+        font-size: 0.85rem;
+        color: var(--text-gray);
+        margin-bottom: 5px;
+      }
+
+      .product-title {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        color: var(--text-dark);
+      }
+
+      .rating {
+        color: #fbbf24;
+        font-size: 0.9rem;
+        margin-bottom: 15px;
+      }
+
+      .product-footer {
+        margin-top: auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .price {
+        font-size: 1.2rem;
+        font-weight: 800;
+        color: var(--primary);
+      }
+
+      .old-price {
+        font-size: 0.9rem;
+        text-decoration: line-through;
+        color: var(--text-gray);
+        margin-left: 5px;
+      }
+
+      .btn-add {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background: var(--bg-light);
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: 0.2s;
+      }
+
+      .btn-add:hover {
+        background: var(--primary);
+        color: white;
+      }
+
+      /* --- FEATURES --- */
+      .features {
+        background: var(--white);
+        padding: 60px 0;
+        margin-bottom: 0;
+      }
+
+      .feature-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 30px;
+        text-align: center;
+      }
+
+      .feature-item {
+        padding: 20px;
+      }
+
+      .feature-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: var(--primary);
+      }
+
+      .feature-item h4 {
+        margin-bottom: 10px;
+        font-size: 1.2rem;
+      }
+
+      .feature-item p {
+        color: var(--text-gray);
+        font-size: 0.95rem;
+      }
+
+      /* --- FOOTER --- */
+      footer {
+        background: #0f172a;
+        color: #94a3b8;
+        padding: 60px 0 20px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-col h4 {
+        color: white;
+        margin-bottom: 20px;
+        font-size: 1.1rem;
+      }
+
+      .footer-col ul li {
+        margin-bottom: 10px;
+      }
+
+      .footer-col ul li a:hover {
+        color: var(--primary);
+      }
+
+      .copyright {
+        text-align: center;
+        border-top: 1px solid #1e293b;
+        padding-top: 20px;
+        font-size: 0.9rem;
+      }
+
+      /* --- TOAST NOTIFICATION --- */
+      #toast {
+        visibility: hidden;
+        min-width: 250px;
+        background-color: #10b981; /* Green success */
+        color: #fff;
+        text-align: center;
+        border-radius: 8px;
+        padding: 16px;
+        position: fixed;
+        z-index: 1001;
+        left: 50%;
+        bottom: 30px;
+        transform: translateX(-50%);
+        font-size: 17px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        opacity: 0;
+        transition:
+          opacity 0.3s,
+          bottom 0.3s;
+      }
+
+      #toast.show {
+        visibility: visible;
+        opacity: 1;
+        bottom: 50px;
+      }
+
+      /* --- RESPONSIVE MOBILE --- */
+      @media (max-width: 768px) {
+        .nav-links {
+          display: none;
+        } /* Sederhana: sembunyikan menu desktop */
+        .hero h1 {
+          font-size: 2rem;
+        }
+        .section-title {
+          font-size: 1.75rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- NAVBAR -->
+    <header>
+      <div class="container nav-content">
+        <a href="#" class="logo">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            width="28"
+            height="28"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            
+              d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"
+            />
+            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
+            <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
+            <path d="M2 7h20" />
+            <path
+              d="M22 7v3a2 2 0 0 1-2 2v0a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12v0a2 2 0 0 1-2-2V7"
+            />
+          </svg>
+          jennymarket
+        </a>
+
+        <nav class="nav-links">
+          <a href="#hero">Beranda</a>
+          <a href="#categories">Kategori</a>
+          <a href="#products">Produk</a>
+          <a href="#features">Keunggulan</a>
+        </nav>
+
+        <div class="nav-icons">
+          <button class="cart-btn" aria-label="Lihat Keranjang">
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              width="24"
+              height="24"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="8" cy="21" r="1" />
+              <circle cx="19" cy="21" r="1" />
+              <path
+                d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
+              />
+            </svg>
+            <span class="cart-badge" id="cart-count">0</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO SECTION -->
+      <section id="hero" class="hero">
+        <div class="container hero-content">
+          <h1>Temukan barang kualitas terbaik</h1>
+          <p>temukan fashion terkece kamu</p>
+          <a href="#products" class="btn-primary">Belanja Sekarang</a>
+        </div>
+      </section>
+
+      <!-- PRODUK -->
+      <section id="products" class="container products">
+        <h2 class="section-title">Produk Terlaris</h2>
+        <p class="section-subtitle">
+          Dipilih khusus untuk pengalaman belanja terbaik Anda
+        </p>
+
+        <div class="product-grid">
+          <!-- Produk 1 -->
+          <article class="product-card">
+            <div class="product-img">
+              <span class="discount-badge">-20%</span>
+              <img
+                src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcSzZ4nEw_QpnYAzkkkTZ7vBtqtARsNjvhZsGyp6KcJLQEoiEBrtmsU3hkD_8lpkAg1dRsD2Zovkw1pYb7oSDGNLFCy9kDipvhAsg9JeHVWZ8uRVWVM-1OwriIA23KrrGZlZzrwSFzs&usqp=CAc"
+                alt="Heals YSL"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">heals 9 cm</div>
+              <h3 class="product-title">Heals Wanita</h3>
+              <div class="rating">★★★★★ (450.000)</div>
+              <div class="product-footer">
+                <div>
+                  <span class="price">Rp 3.000.000</span>
+                  <span class="old-price">Rp 2.400.000</span>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="addToCart('Heals Wanita')"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 2 -->
+          <article class="product-card">
+            <div class="product-img">
+              <img
+                src="https://cdsassets.apple.com/live/SZLF0YNV/images/sp/111848_apple-watch-series8.png"
+                alt="Smartwatch"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Aksesoris</div>
+              <h3 class="product-title">Apple Watch Series 8</h3>
+              <div class="rating">★★★★☆ (85)</div>
+              <div class="product-footer">
+                <span class="price">Rp 6.100.000</span>
+                <button
+                  class="btn-add"
+                  onclick="addToCart('Apple Watch Series 8')"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 3 -->
+          <article class="product-card">
+            <div class="product-img">
+              <span class="discount-badge">HOT</span>
+              <img
+                src="https://images.tokopedia.net/img/KRMmCm/2023/8/23/35c0db93-135c-42e8-8781-7c046d49e57f.jpg"
+                alt="Sepatu Sneakers"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Sepatu</div>
+              <h3 class="product-title">Nike Air Jordan Retro</h3>
+              <div class="rating">★★★★★ (340)</div>
+              <div class="product-footer">
+                <span class="price">Rp 2.800.000</span>
+                <button
+                  class="btn-add"
+                  onclick="addToCart('Nike Air Jordan Retro')"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 4 -->
+          <article class="product-card">
+            <div class="product-img">
+              <img
+                src="data:image/jpeg;base64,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"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Tas</div>
+              <h3 class="product-title">Herschel Little America</h3>
+              <div class="rating">★★★★☆ (52)</div>
+              <div class="product-footer">
+                <span class="price">Rp 1.250.000</span>
+                <button
+                  class="btn-add"
+                  onclick="addToCart('Herschel Little America')"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 5 -->
+          <article class="product-card">
+            <div class="product-img">
+              <span class="discount-badge">-15%</span>
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRWd_gAqU27Dd_6DGB04X6mLSgW_h3rt5Vftw&s"
+                alt="Kamera Mirrorless"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Kamera</div>
+              <h3 class="product-title">Fujifilm X-T30 II</h3>
+              <div class="rating">★★★★★ (15)</div>
+              <div class="product-footer">
+                <div>
+                  <span class="price">Rp 18.500.000</span>
+                  <span class="old-price">Rp 19.000.000</span>
+                </div>
+                <button
+                  class="btn-add"
+                  onclick="addToCart('Fujifilm X-T30 II')"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 6 -->
+          <article class="product-card">
+            <div class="product-img">
+              <img
+                src="https://i.ebayimg.com/images/g/5fsAAeSwPttpDkHM/s-l1600.webp"
+                alt="Kacamata Hitam"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Aksesoris</div>
+              <h3 class="product-title">Ray-Ban Aviator Classic</h3>
+              <div class="rating">★★★★★ (210)</div>
+              <div class="product-footer">
+                <span class="price">Rp 1.800.000</span>
+                <button class="btn-add" onclick="addToCart('Ray-Ban Aviator')">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 7 -->
+          <article class="product-card">
+            <div class="product-img">
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTvhiuznd49YP17EPoWO-PgefdaGkQmOoC37g&s"
+                alt="Jaket Kulit"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Pakaian Pria</div>
+              <h3 class="product-title">Leather Jacket Classic</h3>
+              <div class="rating">★★★★☆ (45)</div>
+              <div class="product-footer">
+                <span class="price">Rp 850.000</span>
+                <button class="btn-add" onclick="addToCart('Leather Jacket')">
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Produk 8 -->
+          <article class="product-card">
+            <div class="product-img">
+              <img
+                src="https://p19-images-sign-sg.tokopedia-static.net/tos-alisg-i-aphluv4xwc-sg/img/VqbcmM/2024/12/22/2dae11da-046a-4d50-b644-c7680e8b55d5.jpg~tplv-aphluv4xwc-white-pad-v1:1600:1600.jpeg?lk3s=0ccea506&x-expires=1769793072&x-signature=Yg1YDF7nHLMu6jxNJbvzKHizfy8%3D&x-signature-webp=UN0gI5T%2BuMktFjIUOakUlZxIgn0%3D"
+                alt="Kursi Gaming"
+              />
+            </div>
+            <div class="product-info">
+              <div class="product-cat">Furniture</div>
+              <h3 class="product-title">Secretlab TITAN Evo</h3>
+              <div class="rating">★★★★★ (500+)</div>
+              <div class="product-footer">
+                <span class="price">Rp 8.999.000</span>
+                <button
+                  class="btn-add"
+                  onclick="addToCart('Secretlab TITAN Evo')"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="M12 5v14" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- FEATURES / TRUST SIGNALS -->
+      <section id="features" class="features">
+        <div class="container">
+          <div class="feature-grid">
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect width="16" height="13" x="4" y="5" rx="2" />
+                  <path d="M16 2v2" />
+                  <path d="M8 2v2" />
+                  <path d="M4 9h16" />
+                  <path d="M12 12h.01" />
+                  <path d="M12 16h.01" />
+                  <path d="M8 12h.01" />
+                  <path d="M8 16h.01" />
+                  <path d="M16 12h.01" />
+                  <path d="M16 16h.01" />
+                </svg>
+              </div>
+              <h4>Pengiriman Cepat</h4>
+              <p>
+                Pesanan dikirim di hari yang sama untuk pemesanan sebelum jam
+                14.00.
+              </p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+              </div>
+              <h4>Garansi Resmi</h4>
+              <p>
+                Semua produk 100% asli dan dilindungi garansi resmi distributor.
+              </p>
+            </div>
+            <div class="feature-item">
+              <div class="feature-icon">
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="48"
+                  height="48"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                  />
+                  <path d="M8 10h.01" />
+                  <path d="M12 10h.01" />
+                  <path d="M16 10h.01" />
+                </svg>
+              </div>
+              <h4>Layanan 24/7</h4>
+              <p>Tim support kami siap membantu pertanyaan Anda kapan saja.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col">
+            <h4>LuxeMarket</h4>
+            <p>
+              Platform belanja online terpercaya dengan kualitas terbaik dan
+              harga kompetitif.
+            </p>
+          </div>
+          <div class="footer-col">
+            <h4>Belanja</h4>
+            <ul>
+              <li><a href="#">Elektronik</a></li>
+              <li><a href="#">Fashion Pria</a></li>
+              <li><a href="#">Fashion Wanita</a></li>
+              <li><a href="#">Aksesoris</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Bantuan</h4>
+            <ul>
+              <li><a href="#">Status Pesanan</a></li>
+              <li><a href="#">Konfirmasi Pembayaran</a></li>
+              <li><a href="#">Pengembalian Barang</a></li>
+              <li><a href="#">Hubungi Kami</a></li>
+            </ul>
+          </div>
+          <div class="footer-col">
+            <h4>Newsletter</h4>
+            <p style="margin-bottom: 10px; font-size: 0.9rem">
+              Dapatkan info promo terbaru.
+            </p>
+            <div style="display: flex">
+              <input
+                type="email"
+                placeholder="Email Anda"
+                style="
+                  padding: 8px;
+                  border: none;
+                  border-radius: 4px 0 0 4px;
+                  outline: none;
+                  width: 100%;
+                "
+              />
+              <button
+                style="
+                  background: var(--primary);
+                  color: white;
+                  padding: 0 12px;
+                  border-radius: 0 4px 4px 0;
+                "
+              >
+                Kirim
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="copyright">
+          &copy; 2023 LuxeMarket Indonesia. All rights reserved.
+        </div>
+      </div>
+    </footer>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast">Item ditambahkan ke keranjang!</div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+      // Data keranjang sederhana
+      let cartCount = 0;
+      const cartBadge = document.getElementById("cart-count");
+      const toast = document.getElementById("toast");
+
+      // Fungsi untuk menambah ke keranjang
+      function addToCart(productName) {
+        // Update logika keranjang
+        cartCount++;
+        cartBadge.innerText = cartCount;
+
+        // Animasi kecil pada badge
+        cartBadge.style.transform = "scale(1.5)";
+        setTimeout(() => {
+          cartBadge.style.transform = "scale(1)";
+        }, 200);
+
+        // Tampilkan notifikasi toast
+        showToast(`"${productName}" berhasil ditambahkan!`);
+      }
+
+      // Fungsi menampilkan notifikasi
+      function showToast(message) {
+        toast.innerText = message;
+        toast.className = "show";
+
+        // Hilangkan notifikasi setelah 3 detik
+        setTimeout(function () {
+          toast.className = toast.className.replace("show", "");
+        }, 3000);
+      }
+    </script>
+  </body>
+</html>
